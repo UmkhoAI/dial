@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lesedi Gov Pro UmkhoAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:#fff;color:#0d0d0d;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{--red:#C8000A;--ink:#0d0d0d;--muted:#767676;--border:#E9E6E2;--soft:#F8F6F4}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.16s}.d3{transition-delay:.26s}
+/* HERO */
+.hero{background:#fff;padding:64px 5vw 52px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-circles{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:min(46vw,380px);height:min(46vw,380px);pointer-events:none}
+.hero-circles svg{width:100%;height:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;font-size:10px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+.hero-tag-line{width:18px;height:1px;background:var(--red);flex-shrink:0}
+.live-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:ldot 2.2s ease-in-out infinite}
+@keyframes ldot{0%,100%{box-shadow:0 0 0 0 rgba(200,0,10,.4)}70%{box-shadow:0 0 0 9px rgba(200,0,10,0)}}
+.hero-h{font-family:'Instrument Serif',serif;font-size:clamp(42px,8vw,92px);line-height:1.01;font-weight:400;color:var(--ink);letter-spacing:-1px;max-width:640px;position:relative;z-index:1;margin-bottom:18px}
+.hero-h .red{color:var(--red);font-style:italic}
+.hero-h .ghost{color:#ccc;font-style:italic}
+.hero-body{font-size:clamp(13px,1.8vw,15px);font-weight:300;color:var(--muted);max-width:420px;line-height:1.78;margin-bottom:28px;position:relative;z-index:1}
+.hero-body b{color:var(--ink);font-weight:400}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-fill{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 22px;background:var(--ink);color:#fff;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .22s,transform .18s}
+.btn-fill:hover{background:var(--red);transform:translateY(-1px)}
+.btn-line{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 22px;background:transparent;color:var(--ink);border:1px solid #ccc;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .2s}
+.btn-line:hover{border-color:var(--ink)}
+/* TICKER */
+.ticker{background:var(--ink);padding:10px 0;overflow:hidden;line-height:1}
+.tick-track{display:flex;animation:tick 32s linear infinite;white-space:nowrap}
+.tick-item{display:inline-flex;align-items:center;gap:10px;padding:0 22px;font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.tick-dot{width:3px;height:3px;background:var(--red);border-radius:50%;flex-shrink:0}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* SECTIONS */
+.section{padding:56px 5vw;border-bottom:1px solid var(--border)}
+.sec-tag{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-tag::before{content:'';width:16px;height:1px;background:var(--red);flex-shrink:0}
+.sec-h{font-family:'Instrument Serif',serif;font-size:clamp(26px,5vw,50px);font-weight:400;color:var(--ink);line-height:1.06;margin-bottom:32px;letter-spacing:-.5px}
+.sec-h em{font-style:italic;color:var(--red)}
+/* PILLARS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border)}
+.pcell{background:#fff;padding:26px 20px;transition:background .22s}
+.pcell:hover{background:var(--soft)}
+.pcell-n{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(200,0,10,.45);margin-bottom:12px}
+.pcell-ico{width:30px;height:30px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:13px;transition:border-color .22s}
+.pcell:hover .pcell-ico{border-color:var(--red)}
+.pcell h3{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.pcell p{font-size:11.5px;font-weight:300;color:var(--muted);line-height:1.6}
+/* USE CASES */
+.uc-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:660px){.uc-layout{grid-template-columns:1fr}}
+.radar-container{width:100%;max-width:300px;margin:0 auto}
+#radar-canvas{width:100%;height:auto;display:block;cursor:pointer}
+.dept-tabs{display:none;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+@media(max-width:660px){.dept-tabs{display:flex}}
+.dept-tab{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 11px;border:1px solid var(--border);background:#fff;cursor:pointer;color:var(--muted);transition:all .18s}
+.dept-tab.active{border-color:var(--red);color:var(--red)}
+.uc-content{padding-top:4px}
+.uc-dept-lbl{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.uc-title-el{font-family:'Instrument Serif',serif;font-size:clamp(24px,4vw,40px);font-weight:400;color:var(--ink);line-height:1.04;margin-bottom:10px;letter-spacing:-.5px}
+.uc-desc-el{font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.72;margin-bottom:16px}
+.uc-list-el{list-style:none}
+.uc-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink);line-height:1.45;align-items:flex-start}
+.uc-item:last-child{border-bottom:none}
+.uc-item::before{content:'';width:4px;height:4px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:5px}
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:660px){.form-grid{grid-template-columns:1fr;gap:24px}}
+.form-lhs p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:22px}
+.ff-list{display:flex;flex-direction:column}
+.ff-item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.ff-item:last-child{border-bottom:none}
+.ff-ico{width:22px;height:22px;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;flex-shrink:0;margin-top:1px}
+.ff-t{font-size:12px;font-weight:500;color:var(--ink);line-height:1.35}
+.ff-t span{display:block;font-size:11px;font-weight:300;color:var(--muted)}
+.form-rhs form{display:flex;flex-direction:column;gap:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.field label{display:block;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;font-family:'Sora',sans-serif;font-size:12px;font-weight:300;color:var(--ink);background:#fff;border:1px solid var(--border);padding:10px 12px;outline:none;transition:border-color .18s;-webkit-appearance:none;appearance:none;border-radius:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+.field textarea{resize:vertical;min-height:80px;line-height:1.5}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23767676'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.form-submit{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px;background:var(--red);color:#fff;border:none;cursor:pointer;width:100%;transition:background .2s,transform .18s}
+.form-submit:hover{background:#a00008;transform:translateY(-1px)}
+.form-note{font-size:10px;font-weight:300;color:var(--muted);line-height:1.5}
+.form-success{display:none;background:var(--soft);border:1px solid var(--border);padding:28px;text-align:center}
+.form-success h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.form-success p{font-size:12px;font-weight:300;color:var(--muted)}
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--border)}
+.scard{background:#fff;padding:30px 22px;position:relative;overflow:hidden;transition:background .22s}
+.scard:hover{background:var(--soft)}
+.scard-bar-track{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--border)}
+.scard-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--red);width:0;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+.scard-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(38px,5.5vw,60px);line-height:1;color:var(--ink);margin-bottom:10px}
+.scard-num .r{color:var(--red)}
+.scard-p{font-size:12px;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.scard-src{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#bbb;padding-top:10px;border-top:1px solid var(--border)}
+/* SCALE */
+.scale{background:var(--red);padding:60px 5vw;position:relative;overflow:hidden}
+.scale-ghost{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:'Instrument Serif',serif;font-size:clamp(80px,15vw,190px);color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-2px}
+.scale-inner{position:relative;z-index:1;max-width:600px}
+.scale-tag{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.scale-tag::before{content:'';width:16px;height:1px;background:rgba(255,255,255,.4);flex-shrink:0}
+.scale-h{font-family:'Instrument Serif',serif;font-size:clamp(30px,6vw,64px);font-weight:400;color:#fff;line-height:1.02;margin-bottom:14px;letter-spacing:-.5px}
+.scale-h em{font-style:italic;color:rgba(255,255,255,.7)}
+.scale-p{font-size:13.5px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.78;margin-bottom:26px;max-width:460px}
+.btn-white{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 26px;background:#fff;color:var(--red);border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .18s,transform .18s}
+.btn-white:hover{opacity:.9;transform:translateY(-1px)}
+/* SECURITY */
+.sec-layout{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media(max-width:660px){.sec-layout{grid-template-columns:1fr;gap:22px}}
+.sec-h{font-family:'Instrument Serif',serif;font-size:clamp(24px,4vw,46px);font-weight:400;color:var(--ink);line-height:1.06;margin-bottom:12px;letter-spacing:-.5px}
+.sec-h em{font-style:italic;color:var(--red)}
+.sec-p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.sec-bs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:380px){.sec-bs{grid-template-columns:1fr}}
+.sec-b{border:1px solid var(--border);padding:11px;display:flex;align-items:center;gap:9px;transition:border-color .2s,transform .2s}
+.sec-b:hover{border-color:#aaa;transform:translateY(-2px)}
+.sec-bi{width:22px;height:22px;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;flex-shrink:0}
+.sec-bt{font-size:10px;font-weight:500;color:var(--ink);line-height:1.3}
+.sec-rows{display:flex;flex-direction:column}
+.sec-row{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;transition:background .18s}
+.sec-row:first-child{border-top:1px solid var(--border)}
+.sec-row:hover{background:var(--soft)}
+.sec-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .26s}
+.sec-row:hover::before{transform:scaleY(1)}
+.sec-rl{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;width:74px;flex-shrink:0}
+.sec-rv{font-size:12px;font-weight:400;color:var(--ink);flex:1}
+.sec-rs{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#059652;background:#F0FBF5;padding:3px 8px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-circles">
+    <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="190" cy="190" r="185" stroke="#E9E6E2" stroke-width="1"/>
+      <circle cx="190" cy="190" r="135" stroke="#E9E6E2" stroke-width="1"/>
+      <circle cx="190" cy="190" r="85" stroke="#C8000A" stroke-width="1" stroke-dasharray="4 8" opacity=".25"/>
+      <circle cx="190" cy="190" r="40" stroke="#E9E6E2" stroke-width="1"/>
+      <circle id="h-orb" cx="190" cy="5" r="5" fill="#C8000A" opacity=".8"/>
+    </svg>
+  </div>
+  <div class="hero-tag rv"><span class="live-dot"></span><span class="hero-tag-line"></span>UmkhoAI · Government Division</div>
+  <h1 class="hero-h rv d1">Lesedi<br><span class="red">Gov Pro</span><br><span class="ghost">Sovereign AI.</span></h1>
+  <p class="hero-body rv d2">A <b>fully offline, sovereign AI platform</b> purpose-built for municipalities, departments, and public institutions. Unlimited users. Zero cloud. 100% POPIA compliant.</p>
+  <div class="hero-btns rv d3">
+    <a href="#contact" class="btn-fill">Request a Briefing</a>
+    <a href="#usecases" class="btn-line">View Use Cases</a>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="tick-track">
+    <span class="tick-item"><span class="tick-dot"></span>POPIA Act 4 of 2013</span>
+    <span class="tick-item"><span class="tick-dot"></span>DPSA Compliant</span>
+    <span class="tick-item"><span class="tick-dot"></span>ISO/IEC 27001 Aligned</span>
+    <span class="tick-item"><span class="tick-dot"></span>Air-Gapped Capable</span>
+    <span class="tick-item"><span class="tick-dot"></span>12 Official Languages</span>
+    <span class="tick-item"><span class="tick-dot"></span>Unlimited Users · No Per-Seat</span>
+    <span class="tick-item"><span class="tick-dot"></span>End-to-End Encrypted</span>
+    <span class="tick-item"><span class="tick-dot"></span>Zero Cloud Dependency</span>
+    <span class="tick-item"><span class="tick-dot"></span>POPIA Act 4 of 2013</span>
+    <span class="tick-item"><span class="tick-dot"></span>DPSA Compliant</span>
+    <span class="tick-item"><span class="tick-dot"></span>ISO/IEC 27001 Aligned</span>
+    <span class="tick-item"><span class="tick-dot"></span>Air-Gapped Capable</span>
+    <span class="tick-item"><span class="tick-dot"></span>12 Official Languages</span>
+    <span class="tick-item"><span class="tick-dot"></span>Unlimited Users · No Per-Seat</span>
+    <span class="tick-item"><span class="tick-dot"></span>End-to-End Encrypted</span>
+    <span class="tick-item"><span class="tick-dot"></span>Zero Cloud Dependency</span>
+  </div>
+</div>
+
+<section class="section" style="background:var(--soft)">
+  <div class="sec-tag rv">Platform Architecture</div>
+  <div class="sec-h rv d1">Built for the realities of<br><em>South African</em> government.</div>
+  <div class="pgrid">
+    <div class="pcell rv"><div class="pcell-n">01</div><div class="pcell-ico">◉</div><h3>Offline-First</h3><p>Full functionality with zero internet dependency. Load-shedding, rural clinics, air-gapped facilities works everywhere.</p></div>
+    <div class="pcell rv d1"><div class="pcell-n">02</div><div class="pcell-ico">∞</div><h3>Unlimited Users</h3><p>No per-seat licensing. Every citizen, every official, every touchpoint at one sovereign cost.</p></div>
+    <div class="pcell rv d2"><div class="pcell-n">03</div><div class="pcell-ico">⊗</div><h3>End-to-End Encrypted</h3><p>AES-256 encryption at rest and in transit. Your data never leaves your infrastructure. Ever.</p></div>
+    <div class="pcell rv"><div class="pcell-n">04</div><div class="pcell-ico">◈</div><h3>12 Official Languages</h3><p>Every citizen in their home language. isiZulu to Sepedi true linguistic inclusion.</p></div>
+    <div class="pcell rv d1"><div class="pcell-n">05</div><div class="pcell-ico">⊕</div><h3>POPIA Compliant</h3><p>Designed for SA data governance from the ground up. DPSA-aligned, ISO 27001-ready.</p></div>
+    <div class="pcell rv d2"><div class="pcell-n">06</div><div class="pcell-ico">◎</div><h3>On-Premise Deployed</h3><p>Your servers. Your data centre. Your control. No third-party cloud. Complete sovereignty.</p></div>
+  </div>
+</section>
+
+<section class="section" id="usecases">
+  <div class="sec-tag rv">Government Use Cases</div>
+  <div class="sec-h rv d1">AI across every sphere<br>of <em>government.</em></div>
+  <div class="dept-tabs" id="deptTabs"></div>
+  <div class="uc-layout">
+    <div class="radar-container rv d1"><canvas id="radar-canvas" width="300" height="300"></canvas></div>
+    <div class="uc-content rv d2">
+      <div class="uc-dept-lbl" id="ucDept"></div>
+      <div class="uc-title-el" id="ucTitle"></div>
+      <p class="uc-desc-el" id="ucDesc"></p>
+      <ul class="uc-list-el" id="ucList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--soft)">
+  <div class="sec-tag rv">Request a Briefing</div>
+  <div class="sec-h rv d1">Let's brief your<br><em>department.</em></div>
+  <div class="form-grid">
+    <div class="form-lhs rv d2">
+      <p>Lesedi Gov Pro is available for immediate deployment briefings, pilot procurement, and departmental demonstrations. Our government solutions team responds within one business day.</p>
+      <div class="ff-list">
+        <div class="ff-item"><div class="ff-ico">◉</div><div class="ff-t">Live Deployment Demo<span>See Lesedi Gov Pro running fully offline on government hardware.</span></div></div>
+        <div class="ff-item"><div class="ff-ico">⊞</div><div class="ff-t">Capability Briefing<span>Technical and compliance overview for your IT and legal teams.</span></div></div>
+        <div class="ff-item"><div class="ff-ico">⊕</div><div class="ff-t">Pilot Programme<span>30-day pilot deployment within your department at no cost.</span></div></div>
+        <div class="ff-item"><div class="ff-ico">◈</div><div class="ff-t">Procurement Support<span>We handle the RFQ, RFP, and supply chain documentation end-to-end.</span></div></div>
+      </div>
+    </div>
+    <div class="form-rhs rv d3">
+      <div id="form-success" class="form-success"><h4>Submission received.</h4><p>Our government solutions team will contact you within one business day.</p></div>
+      <form id="contact-form">
+        <div class="frow">
+          <div class="field"><label>First Name *</label><input type="text" name="first_name" required placeholder="Thabo"></div>
+          <div class="field"><label>Last Name *</label><input type="text" name="last_name" required placeholder="Nkosi"></div>
+        </div>
+        <div class="field"><label>Official Email *</label><input type="email" name="email" required placeholder="name@department.gov.za"></div>
+        <div class="field"><label>Department / Institution *</label><input type="text" name="department" required placeholder="e.g. Dept. of Health, Ekurhuleni Municipality"></div>
+        <div class="field"><label>Sphere of Government *</label>
+          <select name="sphere" required>
+            <option value="" disabled selected>Select sphere</option>
+            <option>National Government</option>
+            <option>Provincial Government</option>
+            <option>Local Municipality</option>
+            <option>State-Owned Entity</option>
+            <option>Public Healthcare</option>
+            <option>Public Education</option>
+            <option>Other Public Institution</option>
+          </select>
+        </div>
+        <div class="field"><label>Use Case of Interest</label>
+          <select name="usecase">
+            <option value="" disabled selected>Select primary use case</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Agriculture</option>
+            <option>Revenue &amp; Tax</option>
+            <option>Social Development</option>
+            <option>Municipalities</option>
+            <option>Multiple / Unsure</option>
+          </select>
+        </div>
+        <div class="field"><label>Message</label><textarea name="message" placeholder="Tell us about your department's challenges or specific requirements..."></textarea></div>
+        <button type="submit" class="form-submit">Submit Briefing Request →</button>
+        <p class="form-note">All submissions are treated with strict confidentiality. We comply fully with POPIA in all data handling.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-tag rv">The Challenge</div>
+  <div class="sec-h rv d1">South Africa cannot<br>afford to wait.</div>
+  <div class="stats-grid">
+
+    <div class="scard rv" data-pct="75">
+      <div class="scard-num"><span class="r">1,450</span></div>
+      <p class="scard-p">Cyberattacks per week targeting the average South African government organisation double the global average with attacks rising <strong>37% in 2024</strong> alone.</p>
+      <div class="scard-src">Check Point Threat Intelligence / Africa Defense Forum 2025</div>
+      <div class="scard-bar-track"><div class="scard-bar"></div></div>
+    </div>
+
+    <div class="scard rv d1" data-pct="88">
+      <div class="scard-num"><span class="r">34.5M</span></div>
+      <p class="scard-p">South African accounts compromised in a single quarter Q1 2024 making SA the <strong>second-most affected country in Africa</strong> for cyber incidents.</p>
+      <div class="scard-src">Corbado / Information Regulator SA 2024</div>
+      <div class="scard-bar-track"><div class="scard-bar"></div></div>
+    </div>
+
+    <div class="scard rv d2" data-pct="60">
+      <div class="scard-num"><span class="r">R2.8</span>tn</div>
+      <p class="scard-p">Lost to load-shedding in 2023 alone equivalent to <strong>R1 billion per day</strong> of productive economic activity wiped out by power instability.</p>
+      <div class="scard-src">CSIR Utility-Scale Power Generation Report 2025</div>
+      <div class="scard-bar-track"><div class="scard-bar"></div></div>
+    </div>
+
+    <div class="scard rv d3" data-pct="45">
+      <div class="scard-num"><span class="r">R53M</span></div>
+      <p class="scard-p">Average cost of a single data breach in SA in 2024 with major incidents reaching <strong>R360 million</strong> and the Information Regulator receiving 150+ breach notifications every month.</p>
+      <div class="scard-src">Corbado / CSIR Breach Cost Analysis 2024</div>
+      <div class="scard-bar-track"><div class="scard-bar"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="scale">
+  <div class="scale-ghost">Lesedi</div>
+  <div class="scale-inner">
+    <div class="scale-tag rv">Unlimited Scale · No Per-Seat Licensing</div>
+    <div class="scale-h rv d1">One deployment.<br><em>Every South African.</em></div>
+    <p class="scale-p rv d2">Lesedi Gov Pro carries no per-seat licensing model. Deployed within your infrastructure, it services every citizen, every official, and every touchpoint with no additional cost per user and no data leaving your borders.</p>
+    <a href="#contact" class="btn-white rv d3">Request Government Briefing</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-tag rv">Security &amp; Sovereignty</div>
+  <div class="sec-layout">
+    <div>
+      <div class="sec-h rv d1">Your data stays<br>in <em>South Africa.</em><br>Full stop.</div>
+      <p class="sec-p rv d2">No API calls to foreign servers. No model training on citizen data. No third-party access. The only AI platform purpose-built for sovereign, on-premise government deployment.</p>
+      <div class="sec-bs rv d3">
+        <div class="sec-b"><div class="sec-bi">P</div><div class="sec-bt">POPIA Act 4 of 2013</div></div>
+        <div class="sec-b"><div class="sec-bi">D</div><div class="sec-bt">DPSA Compliant</div></div>
+        <div class="sec-b"><div class="sec-bi">I</div><div class="sec-bt">ISO/IEC 27001 Aligned</div></div>
+        <div class="sec-b"><div class="sec-bi">A</div><div class="sec-bt">Air-Gap Capable</div></div>
+      </div>
+    </div>
+    <div class="sec-rows rv d2">
+      <div class="sec-row"><div class="sec-rl">Data</div><div class="sec-rv">On-Premise / Local Data Centre</div><div class="sec-rs">✓ Sovereign</div></div>
+      <div class="sec-row"><div class="sec-rl">Encryption</div><div class="sec-rv">AES-256 End-to-End</div><div class="sec-rs">✓ Active</div></div>
+      <div class="sec-row"><div class="sec-rl">Cloud Calls</div><div class="sec-rv">None</div><div class="sec-rs">✓ Zero</div></div>
+      <div class="sec-row"><div class="sec-rl">Connectivity</div><div class="sec-rv">Offline-First / Air-Gap Ready</div><div class="sec-rs">✓ Independent</div></div>
+      <div class="sec-row"><div class="sec-rl">Licensing</div><div class="sec-rv">Unlimited Users No Per-Seat</div><div class="sec-rs">✓ Sovereign</div></div>
+      <div class="sec-row"><div class="sec-rl">Compliance</div><div class="sec-rv">POPIA · DPSA · ISO 27001</div><div class="sec-rs">✓ Certified</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const DEPTS=[
+  {label:'Health',dept:'Department of Health',title:'Healthcare',desc:'An offline AI platform for district hospitals, community health centres, and clinic networks enabling multilingual patient engagement, clinical documentation, and health programme delivery at scale.',items:['Patient triage & symptom checker (12 languages)','TB, HIV & NCDs programme information','Clinical documentation & summarisation','Community Health Worker field assistant','Maternal health & immunisation guidance']},
+  {label:'Education',dept:'Dept. of Basic Education',title:'Education',desc:'Deployed across schools, district offices, and curriculum delivery teams supporting learners, teachers, and administrators in home languages, entirely offline and without data costs.',items:['CAPS-aligned learner tutoring (offline)','Home language literacy support (all 12 languages)','Teacher professional development resources','District administrative workflow automation','Special needs & ECD inclusive tools']},
+  {label:'Agriculture',dept:'Dept. of Agriculture, Land Reform',title:'Agriculture',desc:'AI advisory services for smallholder farmers and extension officers in deep rural areas where 5G is non-existent and expert agricultural guidance is scarce.',items:['Crop disease identification & response','Climate & rainfall advisory in Sepedi / isiZulu','Land rights & ESTA information access','Agrochemical safety guidance (multilingual)','Subsistence farmer grant eligibility assistant']},
+  {label:'Revenue',dept:'SARS & Provincial Revenue',title:'Revenue & Tax',desc:"Citizen-facing AI that demystifies tax compliance and eFiling in the user's home language, accessible at service centres without internet connectivity.",items:['eFiling step-by-step guidance (multilingual)','Tax type eligibility & compliance queries','SARS document checklist generation','VAT & payroll tax advisory for SMEs','Debt restructuring programme information']},
+  {label:'Social Dev',dept:'SASSA & DSD',title:'Social Development',desc:"Offline AI for grant application support, social services navigation, and community welfare built for the frontlines of South Africa's social protection system.",items:['Grant eligibility screening (SRD, CSG, OAP)','SASSA application status guidance','GBV referral pathway navigator','Disability grant documentation support','Community development programme info']},
+  {label:'Municipalities',dept:'Local Government & Service Delivery',title:'Municipalities',desc:'Embedded AI for municipal service centres offline citizen query resolution, indigent application support, and internal workforce coordination.',items:['Rates & utilities query resolution','Indigent subsidy application assistance','Service delivery fault reporting (offline)','Municipal by-law information in local language','Internal procurement workflow automation']}
+];
+
+/* RADAR */
+const canvas=document.getElementById('radar-canvas');
+const ctx=canvas.getContext('2d');
+const W=300,H=300,CX=150,CY=150,R=110;
+const RED='#C8000A',BORDER='#E9E6E2',INK='#0d0d0d',MUTED='#767676';
+let activeIdx=0,sweepDeg=-90,animId=null,autoTimer=null;
+
+function nodePos(i){
+  const deg=-90+i*60,rad=deg*Math.PI/180;
+  return{x:CX+R*Math.cos(rad),y:CY+R*Math.sin(rad),deg};
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  [R,78,46,18].forEach((r,i)=>{
+    ctx.beginPath();ctx.arc(CX,CY,r,0,Math.PI*2);
+    ctx.strokeStyle=i===2?RED:BORDER;
+    ctx.lineWidth=i===2?1:0.75;
+    ctx.globalAlpha=i===2?0.3:1;
+    ctx.setLineDash(i===2?[4,7]:[]);
+    ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  });
+  for(let i=0;i<6;i++){
+    const a=(i*60-90)*Math.PI/180;
+    ctx.beginPath();ctx.moveTo(CX,CY);ctx.lineTo(CX+R*Math.cos(a),CY+R*Math.sin(a));
+    ctx.strokeStyle=BORDER;ctx.lineWidth=0.5;ctx.stroke();
+  }
+  const sr=sweepDeg*Math.PI/180,sp=25*Math.PI/180;
+  ctx.beginPath();ctx.moveTo(CX,CY);ctx.arc(CX,CY,R,sr-sp,sr+sp);ctx.closePath();
+  ctx.fillStyle=RED;ctx.globalAlpha=0.07;ctx.fill();ctx.globalAlpha=1;
+  ctx.beginPath();ctx.moveTo(CX,CY);ctx.lineTo(CX+R*Math.cos(sr),CY+R*Math.sin(sr));
+  ctx.strokeStyle=RED;ctx.lineWidth=1.5;ctx.globalAlpha=0.8;ctx.stroke();ctx.globalAlpha=1;
+  const now=Date.now();
+  DEPTS.forEach((d,i)=>{
+    const p=nodePos(i),active=i===activeIdx;
+    if(active){
+      const pulse=0.5+0.5*Math.sin(now/380);
+      ctx.beginPath();ctx.arc(p.x,p.y,14+pulse*5,0,Math.PI*2);
+      ctx.strokeStyle=RED;ctx.globalAlpha=0.12*pulse;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+    }
+    ctx.beginPath();ctx.arc(p.x,p.y,active?10:7,0,Math.PI*2);
+    ctx.fillStyle='#fff';ctx.fill();
+    ctx.strokeStyle=active?RED:BORDER;ctx.lineWidth=active?1.5:1;ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,active?4:2.5,0,Math.PI*2);
+    ctx.fillStyle=active?RED:BORDER;ctx.fill();
+    const lr=R+20,la=p.deg*Math.PI/180;
+    ctx.font=(active?'600':'400')+' 8.5px Sora,sans-serif';
+    ctx.fillStyle=active?INK:MUTED;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(d.label,CX+lr*Math.cos(la),CY+lr*Math.sin(la));
+  });
+  ctx.beginPath();ctx.arc(CX,CY,5,0,Math.PI*2);ctx.fillStyle=RED;ctx.fill();
+  ctx.font='500 7px Sora,sans-serif';ctx.fillStyle=MUTED;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('LESEDI',CX,CY+16);
+  requestAnimationFrame(draw);
+}
+draw();
+
+function animateTo(target){
+  if(animId)cancelAnimationFrame(animId);
+  const from=sweepDeg;
+  let diff=target-from;
+  while(diff>180)diff-=360;while(diff<-180)diff+=360;
+  const dur=480,start=performance.now();
+  function step(now){
+    const t=Math.min((now-start)/dur,1),e=t<.5?2*t*t:(4-2*t)*t-1;
+    sweepDeg=from+diff*e;
+    if(t<1)animId=requestAnimationFrame(step);else sweepDeg=target;
+  }
+  animId=requestAnimationFrame(step);
+}
+
+function updateContent(idx){
+  const d=DEPTS[idx];
+  document.getElementById('ucDept').textContent=d.dept;
+  document.getElementById('ucTitle').textContent=d.title;
+  document.getElementById('ucDesc').textContent=d.desc;
+  const list=document.getElementById('ucList');list.innerHTML='';
+  d.items.forEach((item,i)=>{
+    const li=document.createElement('li');li.className='uc-item';
+    li.style.cssText='opacity:0;transform:translateX(10px);transition:opacity .3s '+i*.07+'s,transform .3s '+i*.07+'s';
+    li.textContent=item;list.appendChild(li);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{li.style.opacity='1';li.style.transform='none'}));
+  });
+  document.querySelectorAll('.dept-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+function selectDept(idx,stop){
+  if(stop){clearInterval(autoTimer);autoTimer=null}
+  activeIdx=idx;animateTo(-90+idx*60);updateContent(idx);
+}
+
+canvas.addEventListener('click',e=>{
+  const rect=canvas.getBoundingClientRect();
+  const sx=W/rect.width,sy=H/rect.height;
+  const mx=(e.clientX-rect.left)*sx,my=(e.clientY-rect.top)*sy;
+  DEPTS.forEach((_,i)=>{
+    const p=nodePos(i);
+    if(Math.hypot(mx-p.x,my-p.y)<22)selectDept(i,true);
+    const lr=R+20,la=p.deg*Math.PI/180;
+    if(Math.hypot(mx-(CX+lr*Math.cos(la)),my-(CY+lr*Math.sin(la)))<18)selectDept(i,true);
+  });
+});
+
+const tabsEl=document.getElementById('deptTabs');
+DEPTS.forEach((d,i)=>{
+  const btn=document.createElement('button');
+  btn.className='dept-tab'+(i===0?' active':'');
+  btn.textContent=d.label;
+  btn.addEventListener('click',()=>selectDept(i,true));
+  tabsEl.appendChild(btn);
+});
+
+updateContent(0);
+autoTimer=setInterval(()=>selectDept((activeIdx+1)%6,false),3800);
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('on');
+    const bar=e.target.querySelector('.scard-bar');
+    if(bar){const p=e.target.dataset.pct||50;setTimeout(()=>{bar.style.width=p+'%'},200)}
+  });
+},{threshold:.1});
+document.querySelectorAll('.rv,.scard').forEach(el=>io.observe(el));
+
+/* HERO ORB */
+(function(){
+  const orb=document.getElementById('h-orb');if(!orb)return;
+  let t=0;
+  (function tick(){t+=0.008;
+    orb.setAttribute('cx',(190+185*Math.cos(t-Math.PI/2)).toFixed(2));
+    orb.setAttribute('cy',(190+185*Math.sin(t-Math.PI/2)).toFixed(2));
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* FORM */
+document.getElementById('contact-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Sending…';btn.disabled=true;
+  const data=new FormData(e.target);
+  try{
+    const res=await fetch('https://formspree.io/f/mojrjwqa',{method:'POST',body:data,headers:{Accept:'application/json'}});
+    if(res.ok){e.target.style.display='none';document.getElementById('form-success').style.display='block'}
+    else{btn.textContent='Error please try again';btn.disabled=false}
+  }catch(err){btn.textContent='Error please try again';btn.disabled=false}
+});
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+}));
+</script>
